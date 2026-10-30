@@ -35,6 +35,7 @@ export default function Home() {
   // Filters
   const [filterCategory, setFilterCategory] = useState('ALL');
   const [searchName, setSearchName] = useState('');
+  const [monthSelection, setMonthSelection] = useState('current');
 
   // Edit mode
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -244,17 +245,27 @@ export default function Home() {
     });
   }, [items, categories]);
 
+  const availableMonths = useMemo(() => {
+    const months = Array.from(new Set(items.map(i => i.date.substring(0, 7))));
+    return months.sort().reverse();
+  }, [items]);
+
   // Category Aggregation for Pie Chart
   const categoryData = useMemo(() => {
+    const currentMonth = new Date().toISOString().substring(0, 7);
+    let dataItems = items;
+    if (monthSelection === 'current') {
+      dataItems = items.filter(i => i.date.substring(0, 7) === currentMonth);
+    } else if (monthSelection !== 'all') {
+      dataItems = items.filter(i => i.date.substring(0, 7) === monthSelection);
+    }
+
     const map: { [cat: string]: number } = {};
-    items.forEach(item => {
+    dataItems.forEach(item => {
       map[item.category] = (map[item.category] || 0) + item.amount;
     });
-    return Object.keys(map).map(cat => ({
-      name: cat,
-      value: map[cat]
-    }));
-  }, [items, categories]);
+    return Object.keys(map).map(cat => ({ name: cat, value: map[cat] }));
+  }, [items, monthSelection]);
 
   // Auto-save when items change
   useEffect(() => {
@@ -342,7 +353,20 @@ export default function Home() {
             </div>
 
             <div className="bg-white p-4 rounded shadow border">
-              <h2 className="text-lg font-semibold mb-4">カテゴリー別割合</h2>
+              <div className="flex justify-between items-center mb-4">
+                <h2 className="text-lg font-semibold">カテゴリー別割合</h2>
+                <select
+                  value={monthSelection}
+                  onChange={e => setMonthSelection(e.target.value)}
+                  className="border p-1 text-sm rounded"
+                >
+                  <option value="current">当月</option>
+                  <option value="all">すべてのデータ</option>
+                  {availableMonths.map(m => (
+                    <option key={m} value={m}>{m}</option>
+                  ))}
+                </select>
+              </div>
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
