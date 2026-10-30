@@ -377,7 +377,7 @@ export default function Home() {
                       cx="50%"
                       cy="50%"
                       outerRadius={80}
-                      label
+                      label={({ name, value }) => `${name}: ${value}円`}
                     >
                       {categoryData.map((_, index) => (
                         <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
