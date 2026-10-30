@@ -73,6 +73,11 @@ export default function Home() {
 
   // 1. Load CSV via File System Access API or fallback to file input
   const handleOpenFile = async () => {
+    // 古いファイルハンドルを明示的にクリア（新規ファイル選択時の競合防止）
+    setFileHandle(null);
+    setFileLoaded(false);
+    setItems([]);
+
     if (typeof window !== 'undefined' && typeof (window as any).showOpenFilePicker === 'function') {
       try {
         const [handle] = await (window as any).showOpenFilePicker({
