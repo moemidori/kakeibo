@@ -23,7 +23,7 @@ export default function Home() {
   const [fileHandle, setFileHandle] = useState<any>(null);
 
   // Dark mode state
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(true);
 
   // Form state
   const [name, setName] = useState('');
@@ -336,7 +336,7 @@ export default function Home() {
   }, [items, fileLoaded, fileHandle]);
 
   return (
-    <main className={`min-h-screen p-6 max-w-7xl mx-auto font-sans transition-colors duration-200 ${darkMode ? 'bg-gray-900 text-gray-100' : 'bg-white text-gray-900'}`}>
+    <main className={`${darkMode ? 'dark [color-scheme:dark]' : '[color-scheme:light]'} min-h-screen p-6 max-w-7xl mx-auto font-sans transition-colors duration-200 ${darkMode ? 'bg-gray-900 text-gray-100 [--foreground:#f3f4f6] [--chart-tooltip-bg:#1f2937] [--chart-tooltip-border:#4b5563]' : 'bg-white text-gray-900 [--foreground:#171717] [--chart-tooltip-bg:#ffffff] [--chart-tooltip-border:#d1d5db]'}`}>
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold">家計簿マネージャー</h1>
         <button
