@@ -22,6 +22,9 @@ export default function Home() {
   const [fileName, setFileName] = useState('');
   const [fileHandle, setFileHandle] = useState<any>(null);
 
+  // Dark mode state
+  const [darkMode, setDarkMode] = useState(false);
+
   // Form state
   const [name, setName] = useState('');
   const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
@@ -333,8 +336,20 @@ export default function Home() {
   }, [items, fileLoaded, fileHandle]);
 
   return (
-    <main className="p-6 max-w-7xl mx-auto font-sans">
-      <h1 className="text-2xl font-bold mb-6">家計簿マネージャー</h1>
+    <main className={`min-h-screen p-6 max-w-7xl mx-auto font-sans transition-colors duration-200 ${darkMode ? 'bg-gray-900 text-gray-100' : 'bg-white text-gray-900'}`}>
+      <div className="flex justify-between items-center mb-6">
+        <h1 className="text-2xl font-bold">家計簿マネージャー</h1>
+        <button
+          onClick={() => setDarkMode(!darkMode)}
+          className={`px-3 py-1.5 rounded text-sm font-medium transition ${
+            darkMode
+              ? 'bg-yellow-500 text-gray-900 hover:bg-yellow-400'
+              : 'bg-gray-800 text-white hover:bg-gray-700'
+          }`}
+        >
+          {darkMode ? '☀️ ライトモード' : '🌙 ダークモード'}
+        </button>
+      </div>
 
       {/* Hidden fallback file input */}
       <input
