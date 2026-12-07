@@ -272,6 +272,45 @@ export default function Home() {
     return Object.keys(map).map(cat => ({ name: cat, value: map[cat] }));
   }, [items, monthSelection]);
 
+  // Food Expense Stats & Copy helper
+  const foodStats = useMemo(() => {
+    const currentMonthStr = new Date().toISOString().substring(0, 7);
+    const selectedMonth = monthSelection === 'current'
+      ? currentMonthStr
+      : (monthSelection === 'all' ? currentMonthStr : monthSelection);
+
+    const monthFoodItems = items.filter(
+      i => i.date.substring(0, 7) === selectedMonth && i.category === '食費'
+    );
+
+    const totalFood = monthFoodItems.reduce((sum, item) => sum + item.amount, 0);
+
+    // Days calculation: if current month, use day of month; if past month, use total days in month
+    const [yearStr, monthStr] = selectedMonth.split('-');
+    const year = Number(yearStr);
+    const month = Number(monthStr);
+    const now = new Date();
+
+    let days = 1;
+    if (year === now.getFullYear() && month === (now.getMonth() + 1)) {
+      days = now.getDate();
+    } else {
+      days = new Date(year, month, 0).getDate();
+    }
+
+    const dailyAvg = days > 0 ? (totalFood / days).toFixed(1) : '0';
+    const reportText = `【${selectedMonth} 食費】合計: ${totalFood.toLocaleString()}円 / ${days}日 ＝ ${Number(dailyAvg).toLocaleString()}円/日`;
+
+    return { selectedMonth, totalFood, days, dailyAvg, reportText };
+  }, [items, monthSelection]);
+
+  const [copied, setCopied] = useState(false);
+  const handleCopyReport = () => {
+    navigator.clipboard.writeText(foodStats.reportText);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
   // Auto-save when items change
   useEffect(() => {
     if (!fileLoaded || !fileHandle) return;
@@ -334,6 +373,30 @@ export default function Home() {
             変更を保存
           </button>
         </div>
+      </div>
+
+      {/* Food Stats Summary Widget */}
+      <div className="bg-emerald-50 border border-emerald-200 p-4 rounded mb-6 flex items-center justify-between">
+        <div className="flex items-center gap-6">
+          <span className="font-bold text-emerald-900 text-base">
+            【{foodStats.selectedMonth} 食費】
+          </span>
+          <div className="text-emerald-800 text-sm space-x-4">
+            <span>合計: <strong className="text-emerald-950 text-base">{foodStats.totalFood.toLocaleString()}円</strong></span>
+            <span>/ {foodStats.days}日</span>
+            <span>＝ 日平均: <strong className="text-emerald-950 text-base">{Number(foodStats.dailyAvg).toLocaleString()}円/日</strong></span>
+          </div>
+        </div>
+        <button
+          onClick={handleCopyReport}
+          className={`px-4 py-1.5 rounded text-sm font-medium transition ${
+            copied
+              ? 'bg-emerald-700 text-white'
+              : 'bg-emerald-600 text-white hover:bg-emerald-700'
+          }`}
+        >
+          {copied ? '✓ コピー完了' : '📋 サマリーをコピー'}
+        </button>
       </div>
 
       {fileLoaded && (
