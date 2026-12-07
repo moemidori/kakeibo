@@ -25,6 +25,10 @@ export default function Home() {
   // Dark mode state
   const [darkMode, setDarkMode] = useState(true);
 
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode);
+  }, [darkMode]);
+
   // Form state
   const [name, setName] = useState('');
   const [date, setDate] = useState(new Date().toISOString().split('T')[0]);

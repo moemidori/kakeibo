@@ -9,8 +9,20 @@
   --chart-tooltip-border: #d1d5db;
 }
 
+html.dark {
+  --background: #111827;
+  --foreground: #f3f4f6;
+  --chart-tooltip-bg: #1f2937;
+  --chart-tooltip-border: #4b5563;
+}
+
+html,
+body {
+  min-height: 100vh;
+  background: var(--background);
+}
+
 body {
   color: var(--foreground);
-  background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
 }

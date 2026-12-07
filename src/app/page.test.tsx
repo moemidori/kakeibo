@@ -25,6 +25,7 @@ describe('dark mode toggle', () => {
 
     const main = screen.getByRole('main');
     expect(main).toHaveClass('dark', 'bg-gray-900', 'text-gray-100');
+    expect(document.documentElement).toHaveClass('dark');
     expect(screen.getByText('CSVファイルが開かれていません').parentElement?.parentElement).toHaveClass('bg-gray-100', 'dark:bg-gray-800');
     expect(screen.getByRole('button', { name: '☀️ ライトモード' })).toBeInTheDocument();
 
@@ -32,6 +33,7 @@ describe('dark mode toggle', () => {
 
     expect(main).not.toHaveClass('dark');
     expect(main).toHaveClass('bg-white', 'text-gray-900', '[color-scheme:light]');
+    expect(document.documentElement).not.toHaveClass('dark');
     expect(screen.getByText('CSVファイルが開かれていません').parentElement?.parentElement).toHaveClass('bg-gray-100', 'dark:bg-gray-800');
     expect(screen.getByRole('button', { name: '🌙 ダークモード' })).toBeInTheDocument();
   });
@@ -43,6 +45,7 @@ describe('dark mode toggle', () => {
     fireEvent.click(screen.getByRole('button', { name: '🌙 ダークモード' }));
 
     expect(screen.getByRole('main')).toHaveClass('dark', 'bg-gray-900', 'text-gray-100');
+    expect(document.documentElement).toHaveClass('dark');
     expect(screen.getByRole('button', { name: '☀️ ライトモード' })).toBeInTheDocument();
   });
 });
