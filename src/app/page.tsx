@@ -346,17 +346,17 @@ export default function Home() {
       />
 
       {/* File Control */}
-      <div className="bg-gray-100 p-4 rounded mb-6 flex items-center justify-between">
+      <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded mb-6 flex items-center justify-between">
         <div>
           {fileLoaded ? (
             <div className="flex flex-col">
-              <span className="text-green-700 font-semibold">読み込み中ファイル: {fileName} ({items.length}件)</span>
-              <span className="text-xs text-gray-500">
+              <span className="text-green-700 dark:text-green-300 font-semibold">読み込み中ファイル: {fileName} ({items.length}件)</span>
+              <span className="text-xs text-gray-500 dark:text-gray-400">
                 {fileHandle ? "ステータス: 自動保存中" : "ステータス: 手動保存モード（変更を保存をクリックしてください）"}
               </span>
             </div>
           ) : (
-            <span className="text-gray-600">CSVファイルが開かれていません</span>
+            <span className="text-gray-600 dark:text-gray-300">CSVファイルが開かれていません</span>
           )}
         </div>
         <div className="space-x-4">
@@ -376,15 +376,15 @@ export default function Home() {
       </div>
 
       {/* Food Stats Summary Widget */}
-      <div className="bg-emerald-50 border border-emerald-200 p-4 rounded mb-6 flex items-center justify-between">
+      <div className="bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 p-4 rounded mb-6 flex items-center justify-between">
         <div className="flex items-center gap-6">
-          <span className="font-bold text-emerald-900 text-base">
+          <span className="font-bold text-emerald-900 dark:text-emerald-200 text-base">
             【{foodStats.selectedMonth} 食費】
           </span>
-          <div className="text-emerald-800 text-sm space-x-4">
-            <span>合計: <strong className="text-emerald-950 text-base">{foodStats.totalFood.toLocaleString()}円</strong></span>
+          <div className="text-emerald-800 dark:text-emerald-300 text-sm space-x-4">
+            <span>合計: <strong className="text-emerald-950 dark:text-emerald-100 text-base">{foodStats.totalFood.toLocaleString()}円</strong></span>
             <span>/ {foodStats.days}日</span>
-            <span>＝ 日平均: <strong className="text-emerald-950 text-base">{Number(foodStats.dailyAvg).toLocaleString()}円/日</strong></span>
+            <span>＝ 日平均: <strong className="text-emerald-950 dark:text-emerald-100 text-base">{Number(foodStats.dailyAvg).toLocaleString()}円/日</strong></span>
           </div>
         </div>
         <button
@@ -403,15 +403,15 @@ export default function Home() {
         <>
           {/* Charts Section */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-            <div className="bg-white p-4 rounded shadow border">
+            <div className="bg-white dark:bg-gray-800 dark:border-gray-700 dark:text-gray-100 p-4 rounded shadow border">
               <h2 className="text-lg font-semibold mb-4">月別支出推移</h2>
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={monthlyData}>
-                    <XAxis dataKey="month" />
-                    <YAxis />
-                    <Tooltip />
-                    <Legend />
+                    <XAxis dataKey="month" stroke="currentColor" tick={{ fill: 'currentColor' }} />
+                    <YAxis stroke="currentColor" tick={{ fill: 'currentColor' }} />
+                    <Tooltip contentStyle={{ backgroundColor: 'var(--chart-tooltip-bg)', borderColor: 'var(--chart-tooltip-border)', color: 'var(--foreground)' }} itemStyle={{ color: 'var(--foreground)' }} labelStyle={{ color: 'var(--foreground)' }} />
+                    <Legend wrapperStyle={{ color: 'var(--foreground)' }} />
                     {categories.map((cat, idx) => (
                       <Bar key={cat} dataKey={cat} stackId="a" fill={COLORS[idx % COLORS.length]} />
                     ))}
@@ -420,13 +420,13 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="bg-white p-4 rounded shadow border">
+            <div className="bg-white dark:bg-gray-800 dark:border-gray-700 dark:text-gray-100 p-4 rounded shadow border">
               <div className="flex justify-between items-center mb-4">
                 <h2 className="text-lg font-semibold">カテゴリー別割合</h2>
                 <select
                   value={monthSelection}
                   onChange={e => setMonthSelection(e.target.value)}
-                  className="border p-1 text-sm rounded"
+                  className="border p-1 text-sm rounded bg-white text-gray-900 dark:bg-gray-700 dark:text-gray-100 dark:border-gray-600"
                 >
                   <option value="current">当月</option>
                   <option value="all">すべてのデータ</option>
@@ -451,7 +451,7 @@ export default function Home() {
                         <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                       ))}
                     </Pie>
-                    <Tooltip />
+                    <Tooltip contentStyle={{ backgroundColor: 'var(--chart-tooltip-bg)', borderColor: 'var(--chart-tooltip-border)', color: 'var(--foreground)' }} itemStyle={{ color: 'var(--foreground)' }} labelStyle={{ color: 'var(--foreground)' }} />
                   </PieChart>
                 </ResponsiveContainer>
               </div>
@@ -459,7 +459,7 @@ export default function Home() {
           </div>
 
           {/* Category Management */}
-          <div className="bg-white p-4 rounded shadow border mb-6">
+          <div className="bg-white dark:bg-gray-800 dark:border-gray-700 dark:text-gray-100 p-4 rounded shadow border mb-6">
             <h2 className="text-lg font-semibold mb-2">カテゴリー管理</h2>
             <div className="flex gap-2 mb-2">
               <input
@@ -467,7 +467,7 @@ export default function Home() {
                 placeholder="新規カテゴリー名"
                 value={newCategory}
                 onChange={e => setNewCategory(e.target.value)}
-                className="border p-2 rounded"
+                className="border p-2 rounded bg-white text-gray-900 dark:bg-gray-700 dark:text-gray-100 dark:border-gray-600 placeholder:text-gray-400"
               />
               <button
                 onClick={handleAddCategory}
@@ -478,7 +478,7 @@ export default function Home() {
             </div>
             <div className="flex flex-wrap gap-2">
               {categories.map(cat => (
-                <span key={cat} className="bg-gray-200 px-3 py-1 rounded flex items-center gap-2">
+                <span key={cat} className="bg-gray-200 dark:bg-gray-700 px-3 py-1 rounded flex items-center gap-2">
                   {cat}
                   <button
                     onClick={() => handleDeleteCategory(cat)}
@@ -492,7 +492,7 @@ export default function Home() {
           </div>
 
           {/* Add Expense Form */}
-          <form onSubmit={handleAddItem} className="bg-white p-4 rounded shadow border mb-6 grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
+          <form onSubmit={handleAddItem} className="bg-white dark:bg-gray-800 dark:border-gray-700 dark:text-gray-100 p-4 rounded shadow border mb-6 grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
             <div>
               <label className="block text-sm font-medium mb-1">名前</label>
               <input
@@ -500,7 +500,7 @@ export default function Home() {
                 value={name}
                 onChange={e => setName(e.target.value)}
                 required
-                className="border p-2 rounded w-full"
+                className="border p-2 rounded w-full bg-white text-gray-900 dark:bg-gray-700 dark:text-gray-100 dark:border-gray-600 placeholder:text-gray-400"
                 placeholder="例: ツルハ"
               />
             </div>
@@ -511,7 +511,7 @@ export default function Home() {
                 value={date}
                 onChange={e => setDate(e.target.value)}
                 required
-                className="border p-2 rounded w-full"
+                className="border p-2 rounded w-full bg-white text-gray-900 dark:bg-gray-700 dark:text-gray-100 dark:border-gray-600"
               />
             </div>
             <div>
@@ -521,7 +521,7 @@ export default function Home() {
                 value={amount}
                 onChange={e => setAmount(e.target.value)}
                 required
-                className="border p-2 rounded w-full"
+                className="border p-2 rounded w-full bg-white text-gray-900 dark:bg-gray-700 dark:text-gray-100 dark:border-gray-600 placeholder:text-gray-400"
                 placeholder="例: 1500"
               />
             </div>
@@ -530,7 +530,7 @@ export default function Home() {
               <select
                 value={category}
                 onChange={e => setCategory(e.target.value)}
-                className="border p-2 rounded w-full"
+                className="border p-2 rounded w-full bg-white text-gray-900 dark:bg-gray-700 dark:text-gray-100 dark:border-gray-600"
               >
                 {categories.map(cat => (
                   <option key={cat} value={cat}>{cat}</option>
@@ -548,19 +548,19 @@ export default function Home() {
           </form>
 
           {/* Filters & Table */}
-          <div className="bg-white p-4 rounded shadow border">
+          <div className="bg-white dark:bg-gray-800 dark:border-gray-700 dark:text-gray-100 p-4 rounded shadow border">
             <div className="flex flex-col md:flex-row justify-between mb-4 gap-4">
               <input
                 type="text"
                 placeholder="名前で検索..."
                 value={searchName}
                 onChange={e => setSearchName(e.target.value)}
-                className="border p-2 rounded md:w-1/3"
+                className="border p-2 rounded md:w-1/3 bg-white text-gray-900 dark:bg-gray-700 dark:text-gray-100 dark:border-gray-600 placeholder:text-gray-400"
               />
               <select
                 value={filterCategory}
                 onChange={e => setFilterCategory(e.target.value)}
-                className="border p-2 rounded md:w-1/4"
+                className="border p-2 rounded md:w-1/4 bg-white text-gray-900 dark:bg-gray-700 dark:text-gray-100 dark:border-gray-600"
               >
                 <option value="ALL">すべてのカテゴリー</option>
                 {categories.map(cat => (
@@ -572,7 +572,7 @@ export default function Home() {
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left">
                 <thead>
-                  <tr className="bg-gray-100 border-b">
+                  <tr className="bg-gray-100 dark:bg-gray-700 border-b dark:border-gray-600">
                     <th className="p-3">名前</th>
                     <th className="p-3">日付</th>
                     <th className="p-3 text-right">支出</th>
@@ -582,7 +582,7 @@ export default function Home() {
                 </thead>
                 <tbody>
                   {filteredItems.map(item => (
-                    <tr key={item.id} className="border-b hover:bg-gray-50">
+                    <tr key={item.id} className="border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/60">
                       <td className="p-3">{item.name}</td>
                       <td className="p-3">{item.date}</td>
                       <td className="p-3 text-right">{item.amount.toLocaleString()}円</td>
@@ -605,7 +605,7 @@ export default function Home() {
                   ))}
                   {filteredItems.length === 0 && (
                     <tr>
-                      <td colSpan={5} className="p-4 text-center text-gray-500">データがありません</td>
+                      <td colSpan={5} className="p-4 text-center text-gray-500 dark:text-gray-400">データがありません</td>
                     </tr>
                   )}
                 </tbody>
@@ -618,7 +618,7 @@ export default function Home() {
       {/* Edit Modal */}
       {editingId && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white p-6 rounded shadow-lg max-w-md w-full mx-4">
+          <div className="bg-white dark:bg-gray-800 dark:text-gray-100 dark:border dark:border-gray-700 p-6 rounded shadow-lg max-w-md w-full mx-4">
             <h2 className="text-xl font-bold mb-4">支出を編集</h2>
             <div className="space-y-4">
               <div>
@@ -627,7 +627,7 @@ export default function Home() {
                   type="text"
                   value={editName}
                   onChange={e => setEditName(e.target.value)}
-                  className="border p-2 rounded w-full"
+                  className="border p-2 rounded w-full bg-white text-gray-900 dark:bg-gray-700 dark:text-gray-100 dark:border-gray-600"
                 />
               </div>
               <div>
@@ -636,7 +636,7 @@ export default function Home() {
                   type="date"
                   value={editDate}
                   onChange={e => setEditDate(e.target.value)}
-                  className="border p-2 rounded w-full"
+                  className="border p-2 rounded w-full bg-white text-gray-900 dark:bg-gray-700 dark:text-gray-100 dark:border-gray-600"
                 />
               </div>
               <div>
@@ -645,7 +645,7 @@ export default function Home() {
                   type="number"
                   value={editAmount}
                   onChange={e => setEditAmount(e.target.value)}
-                  className="border p-2 rounded w-full"
+                  className="border p-2 rounded w-full bg-white text-gray-900 dark:bg-gray-700 dark:text-gray-100 dark:border-gray-600"
                 />
               </div>
               <div>
@@ -653,7 +653,7 @@ export default function Home() {
                 <select
                   value={editCategory}
                   onChange={e => setEditCategory(e.target.value)}
-                  className="border p-2 rounded w-full"
+                  className="border p-2 rounded w-full bg-white text-gray-900 dark:bg-gray-700 dark:text-gray-100 dark:border-gray-600"
                 >
                   {categories.map(cat => (
                     <option key={cat} value={cat}>{cat}</option>

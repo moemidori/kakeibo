@@ -5,10 +5,36 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --chart-tooltip-bg: #ffffff;
+  --chart-tooltip-border: #d1d5db;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #111827;
+    --foreground: #f3f4f6;
+    --chart-tooltip-bg: #1f2937;
+    --chart-tooltip-border: #4b5563;
+  }
 }
 
 body {
-  color: #1f2937;
-  background: #ffffff;
+  color: var(--foreground);
+  background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+input,
+select,
+textarea {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  input,
+  select,
+  textarea {
+    color-scheme: dark;
+  }
 }
